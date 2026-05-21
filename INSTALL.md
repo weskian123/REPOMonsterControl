@@ -1,54 +1,66 @@
 # REPO Monster Control - Install Guide
 
-## Step 1: Install BepInEx into the game
+> ⚠️ **This mod is still in early testing.** Some keys may not respond or behave unexpectedly. Bugs are expected — please report them via Issues.
 
-1. Go to: https://github.com/BepInEx/BepInEx/releases
-2. Download **BepInEx_win_x64_5.4.23.2.zip** (Windows 64-bit, v5.x)
-3. Extract the zip - you get a folder with: `BepInEx/`, `winhttp.dll`, `doorstop_config.ini`
-4. Copy ALL those files into:
-   `D:\Program Files (x86)\Steam\steamapps\common\REPO\`
-5. Run REPO once, then close it
-   - This generates: `BepInEx\plugins\`, `BepInEx\config\`, `BepInEx\LogOutput.log`
+> **For use among friends who all agree to play with it.**
+> Do not use this mod to grief or harass players without their consent.
 
-## Step 2: Build the mod
+## Requirements
 
-1. Open `REPOMonsterControl.sln` in Visual Studio
-2. Right-click the project → Restore NuGet Packages
-3. Build → Build Solution (Ctrl+Shift+B)
-4. The DLL auto-copies to `BepInEx\plugins\REPOMonsterControl\REPOMonsterControl.dll`
+- R.E.P.O. (Steam)
+- BepInEx 5.4.23.x (Windows 64-bit)
 
-## Step 3: Play
+## Step 1: Install BepInEx
 
-1. Launch REPO through Steam normally
-2. Join any multiplayer room (your friends' or a public one)
-3. Once in a level, press **INSERT** to open the control panel
-4. Select an enemy → select a target player → press F1 to chase
+1. Download **BepInEx_win_x64_5.4.23.x.zip** from https://github.com/BepInEx/BepInEx/releases
+2. Extract and copy all files into your REPO game folder:
+   `Steam\steamapps\common\REPO\`
+3. Run REPO once, then close it (this generates the BepInEx folder structure)
+
+## Step 2: Install the mod
+
+1. Download `REPOMonsterControl.dll` from the [Releases](../../releases) page
+2. Place it in:
+   `Steam\steamapps\common\REPO\BepInEx\plugins\REPOMonsterControl\`
+3. Launch REPO normally through Steam
 
 ## Controls
 
 | Key | Action |
 |-----|--------|
-| INSERT | Open/close control panel |
-| F1 | Force selected enemy to chase selected player |
-| F2 | Force selected enemy to attack |
-| F3 | Stop enemy (return to roaming) |
-| F4 | Teleport enemy to player's position |
+| F9 | Open / close control panel |
+| F1 | Chase selected player (continuous, resends every 2s) |
+| F2 | Attack — drops monster on player, host AI triggers attack |
+| F3 | Stop / release control (monster returns to normal AI) |
+| F4 | Teleport monster to selected player's side (one-shot) |
+| F7 | Watch a teammate's perspective (cycle with F7, exit with ESC) |
+| F8 | Enter / exit ghost cam (free-fly camera, E to attack nearest enemy) |
+| Alt | Hold to unlock cursor while panel is open |
+| ESC | Exit ghost cam or spectate mode |
+
+## How to use
+
+1. Load into a level
+2. Press **F9** to open the control panel
+3. Click an enemy in the top list to select it
+4. Click a player in the bottom list to select the target
+5. Press **F1** to start chasing, **F4** to teleport, etc.
+6. Press **F3** or "Stop" to release control
 
 ## Notes
 
-- The panel is only visible on YOUR screen. Other players see nothing.
-- Enemy behavior looks completely normal to other players (the host processes the commands).
-- No anti-cheat in REPO. Thunderstore mods your friends use don't conflict.
-- If commands don't work: check `BepInEx\LogOutput.log` for errors.
+- The panel is only visible on **your** screen
+- Only you need this mod installed — friends don't need it
+- Works as a client (no host/MasterClient required)
+- Ghost cam (F8): WASD to fly, mouse to look, E to trigger attack on nearest enemy
 
 ## Troubleshooting
 
-**Build fails - can't find game DLLs**
-→ Check that `GamePath` in the `.csproj` matches your actual install path.
-
 **Mod loads but enemies don't respond**
-→ The RPC parameter types might not match. Check LogOutput.log.
-→ Open an issue - we'll decompile the exact RPC signatures and fix it.
+→ Open `BepInEx\LogOutput.log` and check for `[RPC]` lines — if it says "no handler found", open an issue.
 
-**INSERT key opens Steam overlay instead**
-→ In Steam: Settings → In-Game → uncheck "Open Steam overlay with INSERT key"
+**F7 spectate doesn't work**
+→ Must be inside a level (not in the lobby).
+
+**Build from source**
+→ Open `REPOMonsterControl.sln` in Visual Studio, check that `GamePath` in `.csproj` matches your REPO install path, then build.
